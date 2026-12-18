@@ -420,7 +420,7 @@ def simulate(req: PasswordRequest):
 
 @app.get("/", response_class=HTMLResponse)
 def root():
-    html_path = os.path.join(os.path.dirname(__file__), "index.html")
+    html_path = os.path.join(os.path.dirname(__file__), "Index.html")
     if os.path.exists(html_path):
         with open(html_path, "r", encoding="utf-8") as f:
             return HTMLResponse(content=f.read())
