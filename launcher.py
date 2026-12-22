@@ -22,6 +22,9 @@ import urllib.request
 HOST = "127.0.0.1"
 PORT = 8000
 URL  = f"http://{HOST}:{PORT}"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_FILE = "passguard_model.pkl"
+MODEL_URL = "https://github.com/Gushaanm-ind/passguard/releases/download/models-v1/passguard_model.pkl"
 
 
 def check_dependencies():
@@ -80,13 +83,28 @@ def main():
     print(f"  URL      : {URL}")
     print("=" * 52)
 
-    # Check model files exist
-    for f in ["passguard_model.pkl", "passguard_features.pkl"]:
-        if not os.path.exists(f):
-            print(f"\n[ERROR] Missing file: {f}")
-            print("  Train the model first in Google Colab,")
-            print("  then download both .pkl files here.")
+    # Download the strength model on first run if it is missing
+    model_path = os.path.join(BASE_DIR, MODEL_FILE)
+    if not os.path.exists(model_path):
+        print(f"\n[passguard] {MODEL_FILE} is not in the repo. Downloading it from GitHub Releases...")
+        try:
+            subprocess.run(
+                ["curl", "-L", "--fail", "-o", model_path, MODEL_URL],
+                check=True,
+            )
+        except (OSError, subprocess.CalledProcessError) as e:
+            print(f"[ERROR] Could not download {MODEL_FILE}: {e}")
+            print(f"  Download it by hand: {MODEL_URL}")
             sys.exit(1)
+        if not os.path.exists(model_path) or os.path.getsize(model_path) == 0:
+            print(f"[ERROR] Download failed: {MODEL_FILE} is missing or empty.")
+            sys.exit(1)
+        print(f"[passguard] Saved {MODEL_FILE} to {model_path}")
+
+    if not os.path.exists(os.path.join(BASE_DIR, "passguard_features.pkl")):
+        print("\n[ERROR] Missing file: passguard_features.pkl")
+        print("  Restore it from the repository first.")
+        sys.exit(1)
 
     # Check / install dependencies
     missing = check_dependencies()

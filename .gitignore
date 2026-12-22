@@ -42,3 +42,6 @@ pypractical.py
 *.log
 tmp/
 temp/
+
+# ---- Model weights (GitHub Release asset) ----
+passguard_model.pkl

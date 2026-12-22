@@ -24,6 +24,12 @@ cd Passguard
 pip install -r requirements.txt
 ```
 
+The 51 MB `passguard_model.pkl` strength model is not stored in this repository. It is a Release asset. `launcher.py` downloads it with `curl` on first run. To download it by hand:
+
+```bash
+curl -L -o passguard_model.pkl https://github.com/Gushaanm-ind/passguard/releases/download/models-v1/passguard_model.pkl
+```
+
 Run it in your browser (it opens automatically):
 
 ```bash
@@ -36,7 +42,7 @@ Or as a desktop window:
 python3 app.py
 ```
 
-Heads up: the four `.pkl` model files and `cracking/wordlists/common_passwords.txt` need to be present, or it won't start.
+Heads up: the three tracked `.pkl` model files and `cracking/wordlists/common_passwords.txt` must be present, and `passguard_model.pkl` must be downloaded as shown above, or it won't start.
 
 ### Retraining the Models
 
@@ -69,7 +75,7 @@ PassGuard/
 ├── launcher.py              # Checks deps and models, starts uvicorn, opens browser
 ├── app.py                   # Server in a thread + pywebview desktop window
 ├── train.py                 # Trains the strength model
-├── passguard_model.pkl      # Strength model
+├── passguard_model.pkl      # Strength model (downloaded from the Release, not tracked)
 ├── passguard_features.pkl   # Feature definitions
 ├── LICENSE
 └── cracking/
